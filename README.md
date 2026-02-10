@@ -57,5 +57,5 @@ graph TD
     Rep --> Local[Room Database]
     Rep --> Remote[Retrofit Client]
     Remote <--> API[Python Flask API]
-    API <--> ML[ML Model]'''
+    API <--> ML[ML Model]
 
