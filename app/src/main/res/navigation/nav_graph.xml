@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@+id/loginFragment"> <fragment
+    android:id="@+id/loginFragment"
+    android:name="com.example.cryptotrackerpro.LoginFragment"
+    android:label="Login"
+    tools:layout="@layout/fragment_login">
+
+    <action
+        android:id="@+id/action_login_to_register"
+        app:destination="@id/registerFragment" />
+
+    <action
+        android:id="@+id/action_login_to_list"
+        app:destination="@id/cryptoListFragment"
+        app:popUpTo="@id/loginFragment"
+        app:popUpToInclusive="true" />
+</fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.example.cryptotrackerpro.RegisterFragment"
+        android:label="Register"
+        tools:layout="@layout/fragment_register" />
+
+    <fragment
+        android:id="@+id/cryptoListFragment"
+        android:name="com.example.cryptotrackerpro.CryptoListFragment"
+        android:label="Crypto List"
+        tools:layout="@layout/fragment_crypto_list">
+        <action
+            android:id="@+id/action_cryptoListFragment_to_cryptoDetailFragment"
+            app:destination="@id/cryptoDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/cryptoDetailFragment"
+        android:name="com.example.cryptotrackerpro.CryptoDetailFragment"
+        android:label="Crypto Detail"
+        tools:layout="@layout/fragment_crypto_detail">
+
+        <argument
+            android:name="symbol"
+            app:argType="string" />
+
+        <argument
+            android:name="price"
+            app:argType="float" /> <argument
+        android:name="name"
+        app:argType="string" />
+    </fragment>
+
+</navigation>
